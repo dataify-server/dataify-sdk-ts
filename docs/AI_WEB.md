@@ -41,6 +41,56 @@ directly.
 | `client.aiWeb.executeRaw(operation, params)` | `POST /search`, `/map`, `/extract` | Preserve the upstream `outputs` shape |
 | `client.aiWeb.downloadResult(taskId)` | `POST /download` | Download a successful AI Web result retained by the service |
 
+## Web Monitor API
+
+Web Monitor uses the same `aiWebBaseUrl` and Bearer authentication:
+
+| SDK method | Endpoint | Description |
+|---|---|---|
+| `client.webMonitor.createJob(params)` | `POST /watch/jobs/create` | Create a monitoring task |
+| `client.webMonitor.deleteJob({ id })` | `POST /watch/jobs/delete` | Soft-delete a monitoring task |
+| `client.webMonitor.resumeJob({ id })` | `POST /watch/jobs/resume` | Resume a paused or abnormal task |
+| `client.webMonitor.pauseJob({ id })` | `POST /watch/jobs/pause` | Pause a monitoring task |
+| `client.webMonitor.listJobs(params)` | `POST /watch/jobs/list` | List monitoring tasks |
+| `client.webMonitor.listRecords(params)` | `POST /watch/checks/list` | List monitoring execution records |
+| `client.webMonitor.updateJob(params)` | `POST /watch/jobs/update` | Update monitoring configuration |
+
+Create example:
+
+```ts
+const created = await client.webMonitor.createJob({
+  url: "https://example.com",
+  webhook_url: "https://example.com/webhook",
+  schedule_type: 1,
+  interval_seconds: 3600,
+  timezone: "UTC",
+  country: "US",
+  diff_modes: "auto",
+  retention_days: 30,
+  headers: { "User-Agent": "Dataify SDK" },
+});
+```
+
+`headers` accepts either a JSON string or an object; objects are serialized
+before sending.
+
+List and lifecycle example:
+
+```ts
+const jobs = await client.webMonitor.listJobs({ status: 1, page: 1, page_size: 20 });
+const records = await client.webMonitor.listRecords({
+  job_id: jobs.data.list[0]?.dataify_job_id,
+  check_status: 2,
+  page: 1,
+  page_size: 20,
+});
+
+await client.webMonitor.pauseJob({ id: "mwj_xxx" });
+await client.webMonitor.resumeJob({ id: "mwj_xxx" });
+await client.webMonitor.updateJob({ id: "mwj_xxx", interval_seconds: 1800 });
+await client.webMonitor.deleteJob({ id: "mwj_xxx" });
+```
+
 The convenience methods return:
 
 ```ts

@@ -124,6 +124,160 @@ export interface AIWebResponse<T = unknown[]> {
   outputs: T;
 }
 
+export type WebMonitorScheduleType = 1 | 2;
+export type WebMonitorSelectorType = "css" | "xpath";
+export type WebMonitorDiffMode = "auto" | "text" | "json";
+export type WebMonitorJobStatus = 1 | 2 | 3 | 4;
+export type WebMonitorCheckStatus = 1 | 2 | 3 | 4;
+export type WebMonitorTimeField = "last_check_at" | "next_run_at" | "created_at";
+export type WebMonitorTriggerType = 1 | 2;
+export type WebMonitorWebhookStatus = 0 | 1 | 2 | 3 | 4;
+export type WebMonitorChargeType = 0 | 1 | 2;
+export type WebMonitorPauseReason = 0 | 1 | 2;
+
+export interface WebMonitorResponse<T = unknown> {
+  success: boolean;
+  code: string;
+  message: string;
+  data?: T;
+}
+
+export interface WebMonitorDataResponse<T> extends WebMonitorResponse<T> {
+  data: T;
+}
+
+export interface WebMonitorCreateData {
+  id: number;
+  dataify_job_id: string;
+  jdata_job_id: string;
+  status: WebMonitorJobStatus;
+  next_run_at: number;
+  created_at: number;
+}
+
+export interface WebMonitorJob {
+  id: number;
+  dataify_job_id: string;
+  jdata_job_id: string;
+  url: string;
+  webhook_url: string;
+  timezone: string;
+  country: string;
+  schedule_type: WebMonitorScheduleType;
+  interval_seconds: number;
+  cron_expr: string;
+  selector: string;
+  selector_type: WebMonitorSelectorType;
+  diff_modes: WebMonitorDiffMode;
+  retention_days: number;
+  headers: string;
+  mask_enabled: 0 | 1;
+  mask_exclude: string;
+  status: WebMonitorJobStatus;
+  pause_reason: WebMonitorPauseReason;
+  last_check_at: number;
+  last_check_status: 0 | WebMonitorCheckStatus;
+  next_run_at: number;
+  last_error: string;
+  consecutive_failures: number;
+  total_point_cost: string;
+  total_credit_cost: string;
+  created_at: number;
+  updated_at: number;
+}
+
+export interface WebMonitorRecord {
+  id: number;
+  dataify_check_id: string;
+  trigger_type: WebMonitorTriggerType;
+  check_status: WebMonitorCheckStatus;
+  error_msg: string;
+  is_baseline: 0 | 1;
+  changed: 0 | 1;
+  diff_summary: string;
+  strategy_used: string;
+  point_amount: string;
+  credit_amount: string;
+  charge_type: WebMonitorChargeType;
+  webhook_status: WebMonitorWebhookStatus;
+  content_expired: 0 | 1;
+  result_url: string;
+  diff_url: string;
+  checked_at: number;
+  created_at: number;
+}
+
+export interface WebMonitorListData<T> {
+  list: T[];
+  total: number;
+}
+
+export interface WebMonitorCreateRequest {
+  url: string;
+  webhook_url?: string;
+  schedule_type: WebMonitorScheduleType;
+  interval_seconds?: number;
+  cron_expr?: string;
+  timezone?: string;
+  country?: string;
+  selector?: string;
+  selector_type?: WebMonitorSelectorType;
+  diff_modes?: WebMonitorDiffMode;
+  retention_days?: number;
+  headers?: string | Record<string, string>;
+  mask_enabled?: 0 | 1;
+  mask_exclude?: string;
+  [key: string]: unknown;
+}
+
+export interface WebMonitorUpdateRequest {
+  id: string;
+  url?: string;
+  webhook_url?: string;
+  timezone?: string;
+  country?: string;
+  schedule_type?: WebMonitorScheduleType;
+  interval_seconds?: number;
+  cron_expr?: string;
+  selector?: string;
+  selector_type?: WebMonitorSelectorType;
+  diff_modes?: WebMonitorDiffMode;
+  retention_days?: number;
+  headers?: string | Record<string, string>;
+  mask_enabled?: 0 | 1;
+  mask_exclude?: string;
+  [key: string]: unknown;
+}
+
+export interface WebMonitorIdRequest {
+  id: string;
+  [key: string]: unknown;
+}
+
+export interface WebMonitorListJobsRequest {
+  task_id?: string;
+  url?: string;
+  webhook_url?: string;
+  keyword?: string;
+  status?: WebMonitorJobStatus;
+  time_field?: WebMonitorTimeField;
+  start?: number;
+  end?: number;
+  page?: number;
+  page_size?: number;
+  [key: string]: unknown;
+}
+
+export interface WebMonitorListRecordsRequest {
+  job_id?: string;
+  check_status?: WebMonitorCheckStatus;
+  start?: number;
+  end?: number;
+  page?: number;
+  page_size?: number;
+  [key: string]: unknown;
+}
+
 export interface ToolSpec {
   kind: "scraper" | "serp";
   methodName: string;

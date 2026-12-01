@@ -2,6 +2,7 @@ import { ScraperService } from "./services/scraper.js";
 import { SerpService } from "./services/serp.js";
 import { WebUnlockerService } from "./services/web-unlocker.js";
 import { AIWebService } from "./services/ai-web.js";
+import { WebMonitorService } from "./services/web-monitor.js";
 import { GeneratedToolsService } from "./generated/tools.js";
 import type { DataifyClientOptions } from "./types.js";
 
@@ -24,6 +25,7 @@ export class DataifyClient {
   readonly serp: SerpService;
   readonly webUnlocker: WebUnlockerService;
   readonly aiWeb: AIWebService;
+  readonly webMonitor: WebMonitorService;
   readonly tools: GeneratedToolsService;
 
   constructor(options: DataifyClientOptions = {}) {
@@ -41,6 +43,7 @@ export class DataifyClient {
     this.serp = new SerpService(this);
     this.webUnlocker = new WebUnlockerService(this);
     this.aiWeb = new AIWebService(this);
+    this.webMonitor = new WebMonitorService(this);
     this.tools = new GeneratedToolsService(this);
   }
 

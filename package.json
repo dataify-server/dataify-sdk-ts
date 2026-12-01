@@ -14,7 +14,7 @@
         "clean": "node scripts/clean.cjs",
         "build": "npm run clean && tsc -p tsconfig.json",
         "check": "tsc -p tsconfig.json --noEmit",
-        "test": "npm run build && node --test scripts/token-resolution.test.mjs scripts/task-status.test.mjs scripts/download.test.mjs scripts/ai-web.test.mjs scripts/transport-errors.test.mjs",
+        "test": "npm run build && node --test scripts/token-resolution.test.mjs scripts/task-status.test.mjs scripts/download.test.mjs scripts/ai-web.test.mjs scripts/web-monitor.test.mjs scripts/transport-errors.test.mjs",
         "generate": "node scripts/generate-tools.cjs",
         "prepublishOnly": "npm test"
     },

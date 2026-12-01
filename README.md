@@ -8,6 +8,7 @@
 - SERP tools: `client.tools.google(params)`, `client.tools.bing(params)`, and other generated SERP methods
 - Web Unlocker: `client.webUnlocker.request(params)`
 - AI Web: `client.aiWeb.search(params)`, `client.aiWeb.map(params)`, and `client.aiWeb.extract(params)`
+- Web Monitor: `client.webMonitor.createJob(params)`, `listJobs(params)`, `listRecords(params)`, and task lifecycle methods
 - Scraper result download by task id
 
 ## Requirements
@@ -99,6 +100,22 @@ const client = new DataifyClient({
 
 See [docs/AI_WEB.md](docs/AI_WEB.md) for the full parameter and
 download reference.
+
+## Web Monitor Example
+
+```ts
+const created = await client.webMonitor.createJob({
+  url: "https://example.com",
+  schedule_type: 1,
+  interval_seconds: 3600,
+  diff_modes: "auto",
+});
+
+const jobs = await client.webMonitor.listJobs({ page: 1, page_size: 20 });
+const records = await client.webMonitor.listRecords({ job_id: created.data.dataify_job_id });
+```
+
+Web Monitor also exposes `updateJob`, `pauseJob`, `resumeJob`, and `deleteJob`.
 
 Use `executeRaw(operation, params)` when the exact upstream output shape is
 needed. `downloadResult(taskId)` downloads a successful AI Web task within the
